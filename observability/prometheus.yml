@@ -1,0 +1,40 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 5s
+
+scrape_configs:
+  # --- Traefik (métriques internes) ---
+  - job_name: traefik
+    static_configs:
+      - targets: ["traefik:8080"]
+    metrics_path: /metrics
+
+  # --- Product API ---
+  - job_name: product-api
+    static_configs:
+      - targets: ["product-api:8000"]
+    metrics_path: /metrics
+
+  # --- Customer API ---
+  - job_name: customer-api
+    static_configs:
+      - targets: ["customer-api:8000"]
+    metrics_path: /metrics
+
+  # --- Order API ---
+  - job_name: order-api
+    static_configs:
+      - targets: ["order-api:8000"]
+    metrics_path: /metrics
+
+  # --- Keycloak (Quarkus) ---
+  - job_name: keycloak
+    static_configs:
+      - targets: ["keycloak:8080"]
+    metrics_path: /metrics
+
+  # --- RabbitMQ (optionnel) ---
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+    metrics_path: /metrics

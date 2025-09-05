@@ -1,0 +1,28 @@
+# Core API
+fastapi==0.116.0
+uvicorn[standard]==0.30.6
+
+# ORM / DB
+SQLAlchemy==2.0.43
+psycopg2-binary==2.9.10
+
+# Async / Messaging
+aio-pika==9.5.7
+anyio==4.10.0
+
+# HTTP client (tests / utils)
+httpx==0.28.1
+
+# Auth (JWKS via PyJWT)
+PyJWT[crypto]==2.10.1
+
+# Config / Env
+python-dotenv==1.0.1
+
+# Monitoring
+prometheus-client==0.20.0
+
+# (Optionnels selon usage)
+pydantic==2.9.2
+alembic==1.13.2
+# behave==1.2.6   # <- seulement si tu as des tests BDD
